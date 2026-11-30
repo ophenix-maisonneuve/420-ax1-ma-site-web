@@ -24,7 +24,7 @@ published: true
 
 
 ### Lectures recommandées
-* Notes de cours sur la [triade CID](../notes/triade-cid)
+* Notes de cours sur [SSH](../notes/ssh)
 
 ### Exercice(s) complémentaire(s)
 * Terminer l'[exercice SSH](../exercices/seance2)
