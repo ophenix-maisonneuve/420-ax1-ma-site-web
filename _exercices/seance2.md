@@ -8,7 +8,7 @@ published: false
 # Exercice: La gencive zen, la suite!
 
 ## Mise en situation
-Vous poursuivez votre stage en tant qu'administrateur de systèmes de la clinique dentaire **La gencive zen**. Depuis quelques semaines, une équipe de consultants externes travaille sur une refonte du site web de la clinique. Le nouveau site n'étant pas encore complètement prêt et testé, l'équipe aimerait pouvoir le déployer sur le serveur tout en s'assurant qu'il n'est pas accessible depuis l'Internet. Le port 22 (SSH) est déjà ouvert sur Internet à la clinique, car vous en avez besoin pour administrer les serveurs à distance.
+Vous poursuivez votre stage en tant qu'administrateur de systèmes de la clinique dentaire **La gencive zen**. Depuis quelques semaines, une équipe de consultants externes travaille sur une refonte du site web de la clinique. Le nouveau site n'étant pas encore complètement prêt et testé, l'équipe aimerait pouvoir le déployer sur le serveur tout en s'assurant qu'il n'est pas accessible publiquement depuis l'Internet. Le port 22 (SSH) est déjà ouvert sur Internet à la clinique, car vous en avez besoin pour administrer les serveurs à distance.
 
 Vous êtes donc mandaté pour leur fournir un accès distant au serveur de l'entreprise qui répondra à leurs besoins. Après une première analyse, vous décidez de procéder selon les étapes suivantes:
 
@@ -37,11 +37,11 @@ Les étapes suivantes sont à réaliser dans votre [environnement principal](../
 Vous désirez d'abord vous assurer que la connectivité fonctionne. Ensuite, vous voulez vous assurer que personne ne se connectera au serveur SSH en tant que l'utilisateur `root`.
  
 1. À l'aide d'un client SSH sur votre poste de travail (MobaXTerm, PuTTY, ligne de commande, etc), connectez-vous à votre VM.
-  - S'il s'agit de la première connexion, votre client SSH vous demandera d'accepter la clé publique du serveur. À quoi sert cette étape?
+  - **Question**: S'il s'agit de la première connexion, votre client SSH vous demandera d'accepter la clé publique du serveur. À quoi sert cette étape?
 
 1. Empêchez la connexion SSH par l'utilisateur `root`
-  - Quelle option devez-vous modifier dans la configuration du serveur SSH?
-  - Faites varier ce paramètre pour permettre ou interdire la connexion en root pour constater son effet.
+  - **Question**: Quelle option devez-vous modifier dans la configuration du serveur SSH?
+  - **Question**: Faites varier ce paramètre pour permettre ou interdire la connexion de l'utilisateur `root` pour constater son effet.
     - *Vous devrez redémarrer le serveur ssh après chaque modification à l'aide de la commande `sudo systemctl restart sshd`*
 
     {: .astuce}
@@ -57,7 +57,7 @@ Vous voulez maintenant copier les fichiers du site web qui vous ont été fourni
 
 1. Sur votre poste de travail, à l'aide d'un client SFTP (MobaXTerm, FileZilla) sur votre poste de travail, transférez le fichier `index.html` sur la VM.
 1. Sur votre poste de travail, tentez de copier le fichier `index.html` en utilisant l'outil en ligne de commande `scp` plutôt que par SFTP. 
-    - Pouvez-vous identifier des scénarios où SCP serait préférable à SFTP pour transférer des fichiers?
+    - **Question**: Pouvez-vous identifier des scénarios où SCP serait préférable à SFTP pour transférer des fichiers?
 1. Sur votre VM, copiez le fichier `index.html` vers `/var/www/html/index.html`
 1. Sur votre poste de travail, pointez votre navigateur vers l'adresse `http://<ip de votre VM>`
     - Vous devriez voir la page d'accueil du nouveau site web
@@ -74,24 +74,27 @@ Afin d'augmenter la sécurité, vous désirez maintenant interdire la connexion 
   - Sous Linux, cela se fait à l'aide de la commande `ssh-keygen`
 1. Copiez le contenu de la clé **publique** à la suite du fichier `~/.ssh/authorized_keys` sur votre VM
 1. Sur votre VM, dans le même fichier où vous avez fait les modifications à la **question 1**, ajoutez des paramètres de configuration pour...
-  - Interdire la connexion par mot de passe
   - Activer la connexion par clé publique
     {: .highlight}
     > Vous devrez redémarrer le serveur ssh après chaque modification à l'aide de la commande `sudo systemctl restart sshd`
 1. Testez la connexion.
-  - Pourquoi le serveur SSH ne vous demande-t-il plus le mot de passe?
+  - **Question**: Pourquoi le serveur SSH ne vous demande-t-il plus le mot de passe?
+1. Une fois la connexion par clé publique validée, modifiez une nouvelle fois le fichier de configuration du serveur SSH pour...
+  - Interdire la connexion par mot de passe
 
 
-## 4. Redirection de port local
-La prochaine étape consiste valider que les développeurs de l'équipe de consultants externes pourront accéder au serveur web même s'il n'est pas exposé directement sur Internet.
+## 4. Redirection de port local (tunnel local)
+La prochaine étape consiste à valider que les développeurs de l'équipe externe pourront accéder au serveur web même s'il n'est pas exposé publiquement sur Internet.
 
-1. Sur votre poste de travail, redirigez votre port 8888 en local vers le port 80 de votre VM.
+1. Sur votre poste de travail, redirigez votre port ***8888*** en local vers le port ***80*** de votre VM.
     - Avec **MobaXTerm**, cela se fait à partir du menu **Tools -> MobaSSHTunnel (port forwarding) -> New SSH Tunnel -> Local port forwarding**. Il s'agit ensuite d'entrer les informations pour se connecter au serveur SSH et l'adresse IP et le port du serveur distant (ici, ***localhost*** et port **80**)
     - Avec **PuTTY**, cela se fait en choisissant **Connexion -> SSH -> Tunnels**. Il faut ensuite choisir entrer le port local dans **Source port** et l'adresse IP et le port de destination sous **Destination** (ici, ***localhost*** et port **80**). Il faut ensuite choisir l'option **Local**
-    - Sous Linux, cela se fait à l'aide de la commande `ssh` avec l'option `-L`
+    - Sous Linux, cela se fait à l'aide de la commande `ssh` avec l'option `-L` (voir [notes de cours](../notes/client-ssh)).
+1. Sur votre poste de travail, utilisez un navigateur web pour naviguer vers l'adresse `http://localhost:8888`. La page d'accueil du site web de la gencive zen devrait s'afficher.
+    - **Question**: Expliquez le chemin emprunté par les paquets IP qui explique que cette étape fonctionne.
 
 
-## 5. Redirection de port distant
+## 5. Redirection de port distant (tunnel distant)
 Les développeurs de l'équipe aimeraient avoir la possibilité de démontrer leur progrès à leurs collègues directement à partir de leur poste de travail sans avoir à déployer le code sur le serveur web. Comme tous les membres de l'équipe ont accès au serveur en SSH, vous leur proposez de faire une redirection de port distant. Cette dernière étape consiste à valider cette approche. 
 
 1. Avec **MobaXTerm**, allez sous **Tools -> Network services** et démarrez le **HTTP Server**.
@@ -101,4 +104,6 @@ Les développeurs de l'équipe aimeraient avoir la possibilité de démontrer le
 1. Sur votre poste de travail, effectuez une redirection distante du port ***8888*** sur le serveur vers votre port ***80***.
     - Avec **MobaXTerm**, cela se fait à partir du menu **Tools -> MobaSSHTunnel (port forwarding) -> New SSH Tunnel -> Remote port forwarding**. Il s'agit ensuite d'entrer les informations pour se connecter au serveur SSH et l'adresse IP et le port du serveur local (ici, ***localhost*** et port **80**)
     - Avec **PuTTY**, cela se fait en choisissant **Connexion -> SSH -> Tunnels**. Il faut ensuite choisir entrer le port local dans **Source port** et l'adresse IP et le port de destination sous **Destination** (ici, ***localhost*** et port **80**). Il faut ensuite choisir l'option **Remote**.
-    - Sous Linux, cela se fait à l'aide de la commande `ssh` avec l'option `-R`
+    - Sous Linux, cela se fait à l'aide de la commande `ssh` avec l'option `-R` (voir [notes de cours](../notes/client-ssh)).
+1. Sur votre poste de travail, utilisez un navigateur web pour naviguer vers l'adresse `http://<ip de votre vm>:8888`. La page d'accueil modifiée que vous hébergez sur votre poste de travail devrait s'afficher.
+    - **Question**: Expliquez le chemin emprunté par les paquets IP qui explique que cette étape fonctionne.
