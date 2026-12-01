@@ -53,7 +53,7 @@ Vous désirez d'abord vous assurer que la connectivité fonctionne. Ensuite, vou
 
 
 ## 2. Copie des fichiers du site web
-Vous voulez maintenant copier les fichiers du site web qui vous ont été fournis par l'équipe de consultants sur le serveur. Ils sont disponibles [ici](../assets/files/seance2/index.html)
+Vous voulez maintenant copier le fichier HTML du site web qui vous a été fourni par l'équipe de consultants sur le serveur. Il est disponible [ici](../assets/files/seance2/index.html).
 
 1. Sur votre poste de travail, à l'aide d'un client SFTP (MobaXTerm, FileZilla) sur votre poste de travail, transférez le fichier `index.html` sur la VM.
 1. Sur votre poste de travail, tentez de copier le fichier `index.html` en utilisant l'outil en ligne de commande `scp` plutôt que par SFTP. 
