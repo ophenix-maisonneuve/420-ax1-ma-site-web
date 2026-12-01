@@ -3,7 +3,7 @@ layout: default
 title: Exercice SSH - Corrigé
 parent: Exercice SSH
 nav_order: 1
-published: true
+published: false
 ---
 
 # Exercice: La gencive zen, la suite!
