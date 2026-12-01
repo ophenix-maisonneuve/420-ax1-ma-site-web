@@ -55,12 +55,13 @@ Vous désirez d'abord vous assurer que la connectivité fonctionne. Ensuite, vou
 ## 2. Copie des fichiers du site web
 Vous voulez maintenant copier le fichier HTML du site web qui vous a été fourni par l'équipe de consultants sur le serveur. Il est disponible [ici](../assets/files/seance2/index.html).
 
-1. Sur votre poste de travail, à l'aide d'un client SFTP (MobaXTerm, FileZilla) sur votre poste de travail, transférez le fichier `index.html` sur la VM.
-1. Sur votre poste de travail, tentez de copier le fichier `index.html` en utilisant l'outil en ligne de commande `scp` plutôt que par SFTP. 
+1. Sur votre poste de travail, à l'aide d'un client SFTP (ex.: MobaXTerm, FileZilla), transférez le fichier `index.html` sur la VM.
+1. Sur votre poste de travail, tentez maintenant de copier le fichier `index.html` en utilisant l'outil en ligne de commande `scp` plutôt que par SFTP. 
     - **Question**: Pouvez-vous identifier des scénarios où SCP serait préférable à SFTP pour transférer des fichiers?
 1. Sur votre VM, copiez le fichier `index.html` vers `/var/www/html/index.html`
 1. Sur votre poste de travail, pointez votre navigateur vers l'adresse `http://<ip de votre VM>`
     - Vous devriez voir la page d'accueil du nouveau site web
+    
     {: .highlight}
     > Le site est présentement accessible sur le réseau local. Cependant, l'équipe de consultants, qui travaille à distance, n'a pas cet accès. C'est pourquoi nous configurerons plus tard la redirection de ports SSH...
 
@@ -75,6 +76,7 @@ Afin d'augmenter la sécurité, vous désirez maintenant interdire la connexion 
 1. Copiez le contenu de la clé **publique** à la suite du fichier `~/.ssh/authorized_keys` sur votre VM
 1. Sur votre VM, dans le même fichier où vous avez fait les modifications à la **question 1**, ajoutez des paramètres de configuration pour...
   - Activer la connexion par clé publique
+  
     {: .highlight}
     > Vous devrez redémarrer le serveur ssh après chaque modification à l'aide de la commande `sudo systemctl restart sshd`
 1. Testez la connexion.
