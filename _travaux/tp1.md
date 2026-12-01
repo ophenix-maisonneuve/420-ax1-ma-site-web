@@ -2,7 +2,7 @@
 layout: default
 title: "Travail pratique 1"
 nav_order: 1
-published: false
+published: true
 ---
 
 # Travail pratique 1 : Des soucis chez Oups Technologies!
@@ -49,25 +49,6 @@ Pour vous connecter sur la VM du TP 1 (soit directement sur le terminal ou avec 
 
 Pour simuler une résolution DNS pour l'adresse `portail.oups.tech.test` il suffit d'y associer l'adresse IP de la machine virtuelle du TP 1. Pour ce faire, voici les étapes à effectuer :
 
-**Linux**
-
-Sous Linux, le fichier *hosts* se trouve dans `/etc/hosts`
-
-1. Ouvrir un terminal.
-2. Éditer le fichier avec `sudo` (utiliser l’éditeur de votre choix, ici *nano*) :
-
-   ```bash
-   sudo nano /etc/hosts
-   ```
-
-3. Ajouter une ligne au bas du fichier :
-
-   ```text
-   192.168.50.10   portail.oups.tech.test  //remplacez par l'IP de votre VM
-   ```
-
-4. Sauvegarder et fermer l’éditeur.
-
 **Windows**
 
 Sous Windows, le fichier *hosts* se trouve dans `C:\Windows\System32\drivers\etc\hosts`
@@ -88,9 +69,28 @@ Sous Windows, le fichier *hosts* se trouve dans `C:\Windows\System32\drivers\etc
 
 4. Enregistrer.
 
+**Linux**
+
+Sous Linux, le fichier *hosts* se trouve dans `/etc/hosts`
+
+1. Ouvrir un terminal.
+2. Éditer le fichier avec `sudo` (utiliser l’éditeur de votre choix, ici *nano*) :
+
+   ```bash
+   sudo nano /etc/hosts
+   ```
+
+3. Ajouter une ligne au bas du fichier :
+
+   ```text
+   192.168.50.10   portail.oups.tech.test  //remplacez par l'IP de votre VM
+   ```
+
+4. Sauvegarder et fermer l’éditeur.
+
 ### 3. Faire confiance à l'autorité de certification du cours
 
-Pour simuler que notre CA du cours est une véritable autorité de certification reconnue, il suffit d'ajouter le CA du cours (disponible sur Lea) dans la banque de certificats de confiance de votre navigateur. La procédure est expliquée ci-dessous pour Chrome et Firefox, mais il est généralement possible de le faire avec tous les navigateurs avec une démarche similaire.
+Pour simuler que notre CA du cours est une véritable autorité de certification reconnue, il suffit d'ajouter le CA du cours (disponible sur Lea) dans la banque de certificats de confiance de votre navigateur. La procédure est expliquée ci-dessous pour Chrome et Firefox, mais il est généralement possible de le faire pour tous les navigateurs avec une démarche similaire.
 
 **Chrome/Chromium**
 

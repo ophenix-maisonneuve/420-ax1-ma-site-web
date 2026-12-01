@@ -12,6 +12,7 @@ published: true
 
 1. Informations générales
 1. Récapitulation: triade CID
+1. Présentation du [travail pratique 1](../travaux/tp1)
 1. [Clés asymétriques (clé publique/privée)](../notes/intro-cles)
 1. [SSH](../notes/ssh)
    * Historique

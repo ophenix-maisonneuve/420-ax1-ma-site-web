@@ -2,7 +2,7 @@
 layout: default
 title: Exercice SSH
 nav_order: 2
-published: false
+published: true
 ---
 
 # Exercice: La gencive zen, la suite!
