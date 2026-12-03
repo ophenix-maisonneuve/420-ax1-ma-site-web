@@ -230,7 +230,7 @@ Pour simuler que notre CA du cours est une véritable autorité de certification
   - **Section 5** : Les captures d'écrans demandées
 - Le travail est à remettre sur **Léa (Omnivox)** dans la section **Travaux - Énoncés et remises**
 - Le travail peut être fait en équipes de **deux personnes** (une seule remise pour l’équipe)
-- Le travail est à remettre au plus tard le **** en fin de journée.
+- Le travail est à remettre au plus tard le **15 janvier** en fin de journée.
 
 ---
 
