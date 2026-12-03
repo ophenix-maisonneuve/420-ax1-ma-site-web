@@ -1,10 +1,8 @@
 ---
 layout: default
 title: Certificats
-nav_order: 2
-has_children: true
-has_toc: true
-published: false
+nav_order: 4
+published: true
 ---
 
 {% include shared/notes/certificats/certificats.md %}

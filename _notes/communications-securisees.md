@@ -1,10 +1,8 @@
 ---
 layout: default
 title: Communications sécurisées
-nav_order: 3
-has_children: true
-has_toc: true
-published: false
+nav_order: 5
+published: true
 ---
 
 {% include shared/notes/communications/communications-securisees.md %}
