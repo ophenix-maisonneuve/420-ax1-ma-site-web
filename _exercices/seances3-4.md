@@ -116,18 +116,18 @@ Les étapes préparatoires suivantes sont à réaliser dans votre [environnement
     Sous Windows, le fichier *hosts* se trouve dans `C:\Windows\System32\drivers\etc\hosts`
 
     1. Ouvrir **Bloc‑notes** en tant qu’administrateur :
-    - Menu Démarrer → taper *Bloc‑notes* → clic droit → *Exécuter en tant qu’administrateur*
+        - Menu Démarrer → taper *Bloc‑notes* → clic droit → *Exécuter en tant qu’administrateur*
     2. Ouvrir le fichier :
 
-    ```
-    C:\Windows\System32\drivers\etc\hosts
-    ```
+        ```
+        C:\Windows\System32\drivers\etc\hosts
+        ```
 
     3. Ajouter la ligne suivante :
 
-    ```text
-    192.168.50.10   www.gencivezen.test  //remplacez par l'IP de votre VM
-    ```
+        ```text
+        192.168.50.10   www.gencivezen.test  //remplacez par l'IP de votre VM
+        ```
 
     4. Enregistrer.
     </details>
@@ -139,15 +139,15 @@ Les étapes préparatoires suivantes sont à réaliser dans votre [environnement
     1. Ouvrir un terminal.
     2. Éditer le fichier avec `sudo` (utiliser l’éditeur de votre choix, ici *nano*) :
 
-    ```bash
-    sudo nano /etc/hosts
-    ```
+        ```bash
+        sudo nano /etc/hosts
+        ```
 
     3. Ajouter une ligne au bas du fichier :
 
-    ```text
-    192.168.50.10   www.gencivezen.test  //remplacez par l'IP de votre VM
-    ```
+        ```text
+        192.168.50.10   www.gencivezen.test  //remplacez par l'IP de votre VM
+        ```
 
     4. Sauvegarder et fermer l’éditeur.
     </details>
