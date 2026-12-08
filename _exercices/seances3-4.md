@@ -97,15 +97,16 @@ Les étapes préparatoires suivantes sont à réaliser dans votre [environnement
       ```
 
 1. Copiez la clé privée générée dans la partie 1 (`gencivezen.key`) dans `/etc/nginx/keys`
+
         ```bash
         sudo mkdir /etc/nginx/keys
         sudo cp gencivezen.key /etc/nginx/keys/
         ```
 
 1. Redémarrer le serveur web
-    ```bash
-    sudo systemctl restart nginx
-    ```
+        ```bash
+        sudo systemctl restart nginx
+        ```
 
 1. Finalement, simulez la résolution DNS pour le domaine `www.gencivezen.test` en modifiant le fichier d'hôtes comme suit :
 
