@@ -202,7 +202,7 @@ Au lieu d'utiliser la configuration par défaut, nous allons plutôt créer un n
 1. À l'aide de l'outil **Wireshark**, confirmez que toutes les communications avec le portail sont bien sécurisées avec TLS.
 
 
-## 4. BONUS : Création d'une autorité de certification
+### 4. BONUS : Création d'une autorité de certification
 1. Générez une nouvelle clé privée nommée `ca_interne.key` utilisant l'un des algorithmes suivants : RSA ou EC
     - Quelle est la commande OpenSSL utilisée ?
 1. Générez un certificat auto-signé pour une nouvelle autorité de certification interne nommé `ca_interne.crt`...
