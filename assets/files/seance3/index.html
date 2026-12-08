@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Gencive Zen</title>
+
+<style>
+:root
+{
+    --primary: #009688;
+    --secondary: #4db6ac;
+    --light: #f5f7fa;
+    --dark: #263238;
+}
+
+*
+{
+    box-sizing: border-box;
+}
+
+body
+{
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+}
+
+header
+{
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+header h1
+{
+    margin: 0;
+    font-size: 3rem;
+}
+
+header p
+{
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+.banner
+{
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.tooth
+{
+    font-size: 6rem;
+}
+
+.container
+{
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.card
+{
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card h2
+{
+    color: var(--primary);
+}
+
+footer
+{
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+.badge
+{
+    background: #ffd54f;
+    color: #333;
+    padding: 8px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+
+    <div class="banner">
+        <div class="tooth">🦷</div>
+    </div>
+
+    <h1>La Gencive Zen</h1>
+
+    <p>
+        Clinique dentaire moderne au service de votre sourire
+    </p>
+
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Bienvenue</h2>
+
+        <p>
+            Ce portail permet aux patients de consulter leurs
+            rendez-vous et de recevoir des rappels automatisés.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Services offerts</h2>
+
+        <ul>
+            <li>Nettoyage et prévention</li>
+            <li>Examens dentaires complets</li>
+            <li>Blanchiment des dents</li>
+            <li>Orthodontie</li>
+            <li>Implants dentaires</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Informations techniques</h2>
+
+        <p>
+            Version du portail : <strong>1.0-beta</strong>
+        </p>
+
+        <p>
+            Serveur : <strong>gencive-zen-web01</strong>
+        </p>
+
+        <p id="date"></p>
+    </div>
+
+</div>
+
+<footer>
+    La Gencive Zen © 2027
+</footer>
+
+<script>
+document.getElementById("date").textContent =
+    "Dernière mise à jour : " +
+    new Date().toLocaleString("fr-CA");
+</script>
+
+</body>
+</html>
