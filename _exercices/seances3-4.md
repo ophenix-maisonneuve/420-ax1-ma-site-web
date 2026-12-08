@@ -78,6 +78,8 @@ Les étapes suivantes sont **optionnelles**. Elles sont utiles seulement si vous
     - Quelle commande OpenSSL avez-vous utilisée ?
     - Pourquoi devez-vous fournir le certificat **et** la clé privée du CA pour effectuer cette opération ?
 
+---
+
 ## Partie 2 : Sécurisation du serveur web
 
 ### Préparation
