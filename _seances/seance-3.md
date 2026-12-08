@@ -16,7 +16,7 @@ published: true
    * [Condensé](../notes/condense)
    * [Signature numérique](../notes/signature)
    * [Chiffrement](../notes/chiffrement)
-1. [Certificats X.509](../exercices/certificats)
+1. [Certificats X.509](../notes/certificats)
    
 
 ### Lectures recommandées
