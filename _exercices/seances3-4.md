@@ -91,13 +91,12 @@ Les étapes préparatoires suivantes sont à réaliser dans votre [environnement
 
 
 1. Copiez le certificat généré à l'étape 4 de la partie 1 (`gencivezen.crt`) dans `/etc/nginx/certs`
-      ```bash
-      sudo mkdir /etc/nginx/certs
-      sudo cp gencivezen.crt /etc/nginx/certs/
-      ```
+        ```bash
+        sudo mkdir /etc/nginx/certs
+        sudo cp gencivezen.crt /etc/nginx/certs/
+        ```
 
 1. Copiez la clé privée générée dans la partie 1 (`gencivezen.key`) dans `/etc/nginx/keys`
-
         ```bash
         sudo mkdir /etc/nginx/keys
         sudo cp gencivezen.key /etc/nginx/keys/
