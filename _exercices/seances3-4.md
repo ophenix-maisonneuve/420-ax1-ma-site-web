@@ -87,19 +87,19 @@ Les étapes préparatoires suivantes sont à réaliser dans votre [environnement
 1. Copiez le fichier [index.html](../assets/files/seance4/index.html) vers `/var/www/html/index.html` sur votre environnement principal.
 
 
-1. Copiez le fichier [www.gencivezen.test.conf](../assets/files/seance4/www.gencivezen.test.conf) dans `/etc/nginx/sites-available/default` (il faudra écraser le fichier existant)
+1. Copiez le fichier [www.gencivezen.test.conf](../assets/files/seance4/www.gencivezen.test.conf) vers `/etc/nginx/sites-available/default` (il faudra écraser le fichier existant)
 
 
 1. Copiez le certificat généré à l'étape 4 de la partie 1 (`gencivezen.crt`) dans `/etc/nginx/certs`
-    - Si le dossier n'existe pas :
       ```bash
       sudo mkdir /etc/nginx/certs
+      sudo cp gencivezen.crt /etc/nginx/certs/
       ```
 
 1. Copiez la clé privée générée dans la partie 1 (`gencivezen.key`) dans `/etc/nginx/keys`
-    - Si le dossier n'existe pas :
         ```bash
         sudo mkdir /etc/nginx/keys
+        sudo cp gencivezen.key /etc/nginx/keys/
         ```
 
 1. Redémarrer le serveur web
