@@ -62,6 +62,9 @@ Les étapes suivantes sont **optionnelles**. Elles sont utiles seulement si vous
 ### 3. Génération d’un certificat auto-signé
 1. En utilisant la clé privée `gencivezen.key`, générez une requête de signature de certificat (*CSR*) appelée `gencivezen.csr`
     - Quelle est la commande OpenSSL utilisée ?
+    
+    {: .astuce}
+    > N'oubliez pas le *Subject Alternate Name (SAN)*, qui doit correspondre au nom de domaine **www.gencivezen.test** et être ajouté avec l'option `-addExt "SubjectAltName=DNS:<nom du domaine>"`
 1. Inspectez votre requête de signature de certificat
     - Le fichier est-il lisible en texte clair ?
     - Existe-t-il une commande OpenSSL permettant de l'afficher de façon plus lisible ? Laquelle ?
@@ -93,18 +96,21 @@ Les étapes préparatoires suivantes sont à réaliser dans votre [environnement
 
 
 1. Copiez le certificat généré à l'étape 4 de la partie 1 (`gencivezen.crt`) dans `/etc/nginx/certs`
+
         ```bash
         sudo mkdir /etc/nginx/certs
         sudo cp gencivezen.crt /etc/nginx/certs/
         ```
 
 1. Copiez la clé privée générée dans la partie 1 (`gencivezen.key`) dans `/etc/nginx/keys`
+
         ```bash
         sudo mkdir /etc/nginx/keys
         sudo cp gencivezen.key /etc/nginx/keys/
         ```
 
-1. Redémarrer le serveur web
+1. Redémarrez le serveur web
+
         ```bash
         sudo systemctl restart nginx
         ```
@@ -167,7 +173,8 @@ Les étapes préparatoires suivantes sont à réaliser dans votre [environnement
       - Quelle est la commande qui a été utilisée ?
 
 
-1. Pourquoi, selon vous, le certificat est-il jugé invalide par votre navigateur ?
+1. Pourquoi, selon vous, le certificat est-il jugé invalide par votre navigateur (il peut y avoir plus d'une raison) ?
+    - Pour chacune des raisons identifiées, proposez une solution.
 
 ### 2. Amélioration de la configuration du site web
 Au lieu d'utiliser la configuration par défaut, nous allons plutôt créer un nouveau site web (aussi appelé hôte virtuel) dans nginx. Dans votre environnement principal :
@@ -204,7 +211,7 @@ Au lieu d'utiliser la configuration par défaut, nous allons plutôt créer un n
 1. À l'aide de l'outil **Wireshark**, confirmez que toutes les communications avec le portail sont bien sécurisées avec TLS.
 
 
-### 4. BONUS : Création d'une autorité de certification
+### 4. Création d'une autorité de certification
 1. Générez une nouvelle clé privée nommée `ca_interne.key` utilisant l'un des algorithmes suivants : RSA ou EC
     - Quelle est la commande OpenSSL utilisée ?
 1. Générez un certificat auto-signé pour une nouvelle autorité de certification interne nommé `ca_interne.crt`...
@@ -215,7 +222,7 @@ Au lieu d'utiliser la configuration par défaut, nous allons plutôt créer un n
 1. Inspectez votre nouveau certificat
     - Quelle commande OpenSSL avez-vous utilisée ?
     - Quelle est la différence principale entre ce certificat et le certificat du serveur généré précédemment ?
-1. Signez la demande de certificat `gencivezen.csr` générée à la partie 1 avec votre nouvelle autorité de certification et appelez le certificat résultant `gencivezen.crt`
+1. Signez la demande de certificat `gencivezen.csr` générée à la partie 1 avec votre nouvelle autorité de certification et appelez le certificat résultant `gencivezen.crt`. Cette fois-ci, utilisez une période de validité plus normale, par exemple 6 mois ou 1 an.git
     - Quelle commande OpenSSL avez-vous utilisée ?
     - Pourquoi devez-vous fournir le certificat et la clé privée du CA pour effectuer cette opération ?
 1. Remplacez le certificat sur le serveur et redémarrer nginx
