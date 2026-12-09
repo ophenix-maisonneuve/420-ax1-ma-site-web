@@ -3,7 +3,7 @@ layout: default
 title: "Exercice certificats X.509 et HTTPS"
 nav_order: 2
 has_toc: false
-published: false
+published: true
 ---
 
 # Exercice : La gencive zen, la fin!
