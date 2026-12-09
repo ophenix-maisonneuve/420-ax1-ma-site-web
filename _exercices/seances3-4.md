@@ -97,23 +97,23 @@ Les étapes préparatoires suivantes sont à réaliser dans votre [environnement
 
 1. Copiez le certificat généré à l'étape 4 de la partie 1 (`gencivezen.crt`) dans `/etc/nginx/certs`
 
-        ```bash
-        sudo mkdir /etc/nginx/certs
-        sudo cp gencivezen.crt /etc/nginx/certs/
-        ```
+    ```bash
+    sudo mkdir /etc/nginx/certs
+    sudo cp gencivezen.crt /etc/nginx/certs/
+    ```
 
 1. Copiez la clé privée générée dans la partie 1 (`gencivezen.key`) dans `/etc/nginx/keys`
 
-        ```bash
-        sudo mkdir /etc/nginx/keys
-        sudo cp gencivezen.key /etc/nginx/keys/
-        ```
+    ```bash
+    sudo mkdir /etc/nginx/keys
+    sudo cp gencivezen.key /etc/nginx/keys/
+    ```
 
 1. Redémarrez le serveur web
 
-        ```bash
-        sudo systemctl restart nginx
-        ```
+    ```bash
+    sudo systemctl restart nginx
+    ```
 
 1. Finalement, simulez la résolution DNS pour le domaine `www.gencivezen.test` en modifiant le fichier d'hôtes comme suit :
 
@@ -132,7 +132,7 @@ Les étapes préparatoires suivantes sont à réaliser dans votre [environnement
 
     3. Ajouter la ligne suivante :
 
-        ```text
+        ```
         192.168.50.10   www.gencivezen.test  //remplacez par l'IP de votre VM
         ```
 
@@ -152,7 +152,7 @@ Les étapes préparatoires suivantes sont à réaliser dans votre [environnement
 
     3. Ajouter une ligne au bas du fichier :
 
-        ```text
+        ```
         192.168.50.10   www.gencivezen.test  //remplacez par l'IP de votre VM
         ```
 
