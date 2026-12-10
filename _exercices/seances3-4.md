@@ -76,7 +76,7 @@ Les étapes suivantes sont **optionnelles**. Elles sont utiles seulement si vous
     - [Certificat de l'autorité de certification](../assets/files/seance3/ca_gencivezen.crt)
     - [Clé privée de l'autorité de certification](../assets/files/seance3/ca_gencivezen.key)
 1. Inspectez le certificat récupéré
-    - Quelle est la différence principale entre ce certificat et le certificat du serveur généré précédemment ?
+    - Quelle est la différence principale entre ce certificat et le certificat du serveur généré à la question 3 ?
 1. Signez la demande de certificat avec l'autorité de certification et appelez le certificat résultant `gencivezen.crt`. **Accordez une période de validité très courte (1 journée) au certificat résultant**
     - Quelle commande OpenSSL avez-vous utilisée ?
     - Pourquoi devez-vous fournir le certificat **et** la clé privée du CA pour effectuer cette opération ?
