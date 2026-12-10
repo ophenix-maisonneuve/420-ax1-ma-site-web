@@ -16,7 +16,9 @@ published: true
    * [Condensé](../notes/condense)
    * [Signature numérique](../notes/signature)
    * [Chiffrement](../notes/chiffrement)
+1. [Exercice sur les clés et les certificats](../exercices/seance3-4)(Partie 1, questions 1 et 2)
 1. [Certificats X.509](../notes/certificats)
+1. [Exercice sur les clés et les certificats](../exercices/seance3-4)(Partie 1, questions 3 et 4)
    
 
 ### Lectures recommandées
