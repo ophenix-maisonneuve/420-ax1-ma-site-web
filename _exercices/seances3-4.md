@@ -102,12 +102,18 @@ Les étapes préparatoires suivantes sont à réaliser dans votre [environnement
     sudo cp gencivezen.crt /etc/nginx/certs/
     ```
 
+    {: .highlight}
+    > Si vous n'avez pas eu le temps de compléter l'étape 4, vous pouvez utiliser ce certificat : [Certificat](../assets/files/seance4/gencivezen.crt)
+
 1. Copiez la clé privée générée dans la partie 1 (`gencivezen.key`) dans `/etc/nginx/keys`
 
     ```bash
     sudo mkdir /etc/nginx/keys
     sudo cp gencivezen.key /etc/nginx/keys/
     ```
+
+    {: .highlight}
+    > Si vous n'avez pas eu le temps de compléter l'étape 4, vous pouvez utiliser cette clé : [Clé privée](../assets/files/seance4/gencivezen.key)
 
 1. Redémarrez le serveur web
 

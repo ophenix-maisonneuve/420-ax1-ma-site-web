@@ -4,7 +4,7 @@ title: "2026-12-10"
 nav_order: 3
 published: true
 ---
-# Séance 2 : Cryptographie et certificats X.509
+# Séance 3 : Cryptographie et certificats X.509
 
 ## 10 décembre 2026
 
