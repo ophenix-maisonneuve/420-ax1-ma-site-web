@@ -2,7 +2,7 @@
 layout: default
 title: Communications sécurisées
 nav_order: 6
-published: false
+published: true
 ---
 
 {% include shared/notes/communications/communications-securisees.md %}
