@@ -17,7 +17,7 @@ published: true
    * Diffie-Hellman : une démonstration qui, on l'espère, fonctionnera bien!
    * [HTTPS](../notes/https)
 1. [Sécurisation d'un serveur web](../notes/securisation-serveur-web)
-1. [Exercice sur les clés et les certificats](../exercices/seance3-4)(Partie 2)
+1. [Exercice sur les clés et les certificats](../exercices/seances3-4) (Partie 2)
    
 
 ### Lectures recommandées
