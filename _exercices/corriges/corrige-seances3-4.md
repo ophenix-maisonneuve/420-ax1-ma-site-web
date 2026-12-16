@@ -129,7 +129,7 @@ Au lieu d'utiliser la configuration par défaut, nous allons plutôt créer un n
 
     Voici à quoi devrait ressembler le fichier résultant : 
 
-        ```
+        ```text
         server {
             listen 443 ssl;
             http2 on;
