@@ -128,7 +128,7 @@ Au lieu d'utiliser la configuration par défaut, nous allons plutôt créer un n
     - Forcez explicitement la redirection de HTTP vers HTTPS
 
     Voici à quoi devrait ressembler le fichier résultant : 
-    
+
         ```
         server {
             listen 443 ssl;
@@ -163,7 +163,6 @@ Au lieu d'utiliser la configuration par défaut, nous allons plutôt créer un n
     - Quelle est la commande OpenSSL utilisée ?
         ```bash
         openssl genpkey -algorithm rsa -out ca_interne.key -pkeyopt rsa_keygen_bits:4096
-        openssl req -x509 -new -nodes -key ca_rsa.key -sha256 -days 365 -out ca_interne.crt -addext basicConstraints=CA:TRUE -addext keyUsage=digitalSignature,cRLSign,keyCertSign
         ```
 1. Générez un certificat auto-signé pour une nouvelle autorité de certification interne nommé `ca_interne.crt`...
     - en y ajoutant les extensions suivantes :
