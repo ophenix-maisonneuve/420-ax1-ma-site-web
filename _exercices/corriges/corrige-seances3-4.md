@@ -169,12 +169,13 @@ Au lieu d'utiliser la configuration par défaut, nous allons plutôt créer un n
       - basicConstraints=CA:TRUE
       - keyUsage=digitalSignature,cRLSign,keyCertSign
     - et en précisant le **Autorite de certifiation interne** lorsque l'on vous demande le **Common Name**
-    
+
             ```bash
             openssl req -x509 -new -nodes -key ca_rsa.key -sha256 -days 365 -out ca_interne.crt -addext basicConstraints=CA:TRUE -addext keyUsage=digitalSignature,cRLSign,keyCertSign
             ```
 1. Inspectez votre nouveau certificat
     - Quelle commande OpenSSL avez-vous utilisée ?
+    
         ```bash
         openssl x509 -in ca_interne.crt -text -noout
         ```
