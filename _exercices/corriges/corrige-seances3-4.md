@@ -187,6 +187,7 @@ Au lieu d'utiliser la configuration par défaut, nous allons plutôt créer un n
         ```
     - Pourquoi devez-vous fournir le certificat et la clé privée du CA pour effectuer cette opération ? ***Le certificat du CA permet de transférer les informations vers le champ `Issuer` du certificat à signer ainsi qu'à valider que le CA possède les bonnes extensions lui permettant de signer. La clé privée du CA sert, quant à elle, à effectuer l'opération de signature sur le certificat à signer. Cette signature sera ensuite validée avec la clé publique du CA, qui est connue de tous.***
 1. Remplacez le certificat sur le serveur et redémarrer nginx
+
         ```bash
         sudo cp gencivezen.crt /etc/nginx/certs/
         sudo systemctl restart nginx
