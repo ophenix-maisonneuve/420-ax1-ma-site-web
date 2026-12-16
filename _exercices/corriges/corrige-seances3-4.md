@@ -128,6 +128,7 @@ Au lieu d'utiliser la configuration par défaut, nous allons plutôt créer un n
     - Forcez explicitement la redirection de HTTP vers HTTPS
 
     Voici à quoi devrait ressembler le fichier résultant : 
+    
         ```
         server {
             listen 443 ssl;
